@@ -60,12 +60,13 @@ section{padding:clamp(72px,9vw,120px) 0}
 .btn-ghost:hover{background:rgba(255,255,255,.08)}
 .btn-line{border-color:var(--teal);color:var(--ink);padding:.6em 1.2em;font-size:1rem}
 .btn-line:hover{background:rgba(43,192,164,.12)}
-.btn-line svg{width:18px;height:18px;color:var(--teal)}
+.btn-line svg{width:22px;height:22px;color:var(--teal)}
 
 /* Header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(11,13,15,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand picture,.footer-about picture{display:block;line-height:0}
 .brand img{width:46px;height:46px}
 .brand-name{font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:var(--ink);line-height:1.1}
 .brand-name small{display:block;font-family:var(--font-mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;color:var(--muted)}
@@ -110,8 +111,7 @@ section{padding:clamp(72px,9vw,120px) 0}
 .hero-media.has-video img,.hero-media.has-video .sheen,.hero-media.has-video .floor-shadow{opacity:0}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(0deg)}}
 /* caption fades in a few secs after the device image loads */
-.callout{display:flex;align-items:center;gap:14px;margin:clamp(22px,3vw,34px) 0 0 4%;font-family:var(--font-display);font-weight:700;font-size:clamp(1.2rem,1.9vw,1.5rem);color:var(--ink);line-height:1.25}
-.callout::before{content:"";flex:0 0 56px;height:2px;background:var(--gold)}
+.callout{display:block;margin:clamp(22px,3vw,34px) 0 0 4%;font-family:var(--font-display);font-weight:700;font-size:clamp(1.2rem,1.9vw,1.5rem);color:var(--ink);line-height:1.25}
 .callout span{max-width:24ch}
 .js .callout{opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease}
 .js .callout.show{opacity:1;transform:none}
@@ -135,7 +135,7 @@ section{padding:clamp(72px,9vw,120px) 0}
 .fec-grid{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
 .fec-grid li{padding:26px 20px 0 0;display:flex;flex-direction:column;gap:10px}
 .fec-grid li+li{padding-left:20px;border-left:1px solid var(--line)}
-.fec-grid svg{width:38px;height:38px;color:var(--ink);margin-bottom:6px}
+.fec-grid svg{width:56px;height:56px;color:var(--ink);margin-bottom:8px}
 .fec-grid b{font-size:1.15rem;line-height:1.3;color:var(--ink);font-weight:600}
 .fec-grid small{font-size:1.08rem;color:var(--teal);font-weight:600}
 @media (max-width:980px){
@@ -169,22 +169,27 @@ section{padding:clamp(72px,9vw,120px) 0}
 .chart-legend i.ln{width:20px;height:3px;border-radius:2px}
 
 /* Advantage */
-.adv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;margin-bottom:clamp(28px,4vw,44px)}
-.adv-sub{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.35;color:var(--ink);max-width:44ch;text-wrap:balance}
+.adv-sub{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.35;color:var(--ink);max-width:44ch;text-wrap:balance;margin:0 auto clamp(28px,4vw,44px);text-align:center}
 .adv-sub i{font-style:italic}
-.adv-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.adv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
 .sci-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,2.5vw,32px)}
 .chart-box.square{height:auto;aspect-ratio:1/1}
-.adv-cta{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(24px,3vw,36px)}
-.adv-cta h2{font-size:clamp(2.8rem,5.6vw,5rem);line-height:1.02;letter-spacing:-.03em}
-.btn-enquire{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:.08em;padding:.42em 1.5em}
+/* results card matches the chart card: same surface, border, radius and height */
+.results-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column}
+.results-title{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:800;margin-bottom:8px}
+.results-table{flex:1;font-size:clamp(1rem,1.3vw,1.1rem)}
+.results-table th{width:1%;padding-right:20px}
+.results-table td{color:var(--text);line-height:1.5}
+.adv-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:clamp(36px,5vw,56px);text-align:center}
+.adv-cta h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.05;letter-spacing:-.02em}
+.btn-enquire{font-family:var(--font-display);font-size:clamp(1.2rem,1.9vw,1.55rem);font-weight:800;letter-spacing:.08em;padding:.55em 1.6em}
 @media (max-width:900px){.adv-grid{grid-template-columns:1fr}}
 /* let the square chart run edge to edge on phones */
-@media (max-width:600px){.sci-box{margin-inline:calc(-1 * var(--gutter));border-radius:0;border-left:0;border-right:0;padding:14px 8px 10px}}
+@media (max-width:600px){.sci-box,.results-box{margin-inline:calc(-1 * var(--gutter));border-radius:0;border-left:0;border-right:0}.sci-box{padding:14px 8px 10px}.results-box{padding:22px var(--gutter)}}
 
 /* Mission */
 .mission{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-items:stretch}
-.mission img{width:100%;height:100%;object-fit:cover;object-position:8% 50%;min-height:340px}
+.mission img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;min-height:340px}
 .mission .copy{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:22px}
 .mission h2{font-size:clamp(2rem,3.6vw,3rem)}
 .mission blockquote{margin:0;font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.45;color:var(--text);border-left:3px solid var(--gold);padding-left:18px}
@@ -219,8 +224,9 @@ section{padding:clamp(72px,9vw,120px) 0}
 /* Applications */
 .apps-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
 .apps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.app{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-content:start}
-.app svg{width:34px;height:34px;color:var(--teal);grid-row:span 2;margin-top:2px}
+/* icon on top so it can be large without squeezing the text */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.app svg{width:64px;height:64px;color:var(--teal);margin-bottom:8px}
 .app h3{font-size:1.25rem}
 .app p{color:var(--text);font-size:1.05rem;line-height:1.5}
 @media (max-width:1100px){.apps-grid{grid-template-columns:1fr 1fr}}
@@ -239,7 +245,7 @@ section{padding:clamp(72px,9vw,120px) 0}
 .acc-card h3{font-size:clamp(1.5rem,2.4vw,1.9rem);font-weight:800;color:var(--ink)}
 .acc-card .big{margin-top:6px;font-family:var(--font-display);font-size:clamp(3.4rem,6vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--teal)}
 .btn-lg{font-size:1.15rem;padding:.8em 1.5em}
-.btn-lg svg{width:22px;height:22px}
+.btn-lg svg{width:26px;height:26px}
 dialog.dlg-wide{max-width:min(920px,calc(100vw - 32px))}
 .dlg-chart{height:clamp(260px,46vh,420px)}
 .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2.5vw,28px)}
@@ -298,11 +304,14 @@ textarea{min-height:130px;resize:vertical}
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="#top" aria-label="RisosEnterprises Ltd home">
-      <img src="assets/logo.webp" alt="" width="46" height="46">
+      <picture>
+        <source srcset="assets/logo.webp" media="(prefers-reduced-motion: reduce)">
+        <img src="assets/logo.gif" alt="" width="46" height="46">
+      </picture>
       <span class="brand-name">RisosEnterprises<small>LTD</small></span>
     </a>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <ul class="nav-links" id="nav-links">
       <li><a href="#why">Why Waicorder</a></li>
@@ -386,21 +395,25 @@ textarea{min-height:130px;resize:vertical}
 <!-- WAICORDER ADVANTAGE + CALL TO ACTION -->
 <section id="advantage" class="alt" aria-labelledby="adv-sub">
   <div class="wrap">
-    <div class="adv-head">
-      <p id="adv-sub" class="adv-sub">The Waicorder technology allows for earlier and more cost-efficient pathogenic analysis compared to the <i lang="la">status quo</i>.</p>
-      <button class="btn btn-line" type="button" data-open="dlgResults">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6h.01"/></svg>
-        Key trial results
-      </button>
-    </div>
+    <p id="adv-sub" class="adv-sub">The Waicorder technology allows for earlier and more cost-efficient pathogenic analysis compared to the <i lang="la">status quo</i>.</p>
+    <!-- two equal columns: diagram left, key results right, same height -->
     <div class="adv-grid">
       <div class="sci-box">
         <div class="chart-box square"><canvas id="compareChart" role="img" aria-label="Qualitative diagram, faster to the right and cheaper upward. The Waicorder sits in the top right corner. Flow cytometry and microscopy sit in the middle, and the traditional laboratory sits in the bottom left corner: slowest and most expensive."></canvas></div>
       </div>
-      <div class="adv-cta">
-        <h2 id="cta-title">Make a difference.</h2>
-        <a class="btn btn-gold btn-enquire" href="#contact">ENQUIRE</a>
+      <div class="results-box">
+        <h3 class="results-title">Key trial results</h3>
+        <table class="kv results-table">
+          <tr><th scope="row">Precision</th><td>Standard deviation <b>σ 0.06</b> for the Waicorder vs σ 1.1 for the gold standard. Lower is better.</td></tr>
+          <tr><th scope="row">Speed</th><td>About <b>1000×</b> faster than the gold standard.</td></tr>
+          <tr><th scope="row">Precision gain</th><td>More than <b>20×</b> more precise than the gold standard.</td></tr>
+          <tr><th scope="row">Method</th><td>200 independent liquid samples (water, urine and blood) containing E. coli, each analysed in parallel with the Waicorder and a gold-standard laboratory method. Measurements were repeated 5–10 times per sample, about 1,500 in total.</td></tr>
+        </table>
       </div>
+    </div>
+    <div class="adv-cta">
+      <h2 id="cta-title">Make a difference.</h2>
+      <a class="btn btn-gold btn-enquire" href="#contact">ENQUIRE</a>
     </div>
   </div>
 </section>
@@ -409,7 +422,7 @@ textarea{min-height:130px;resize:vertical}
 <section aria-labelledby="mission-title">
   <div class="wrap">
     <div class="mission">
-      <img src="assets/clinician.webp" alt="A scientist in blue gloves at a laboratory bench holding the Waicorder, with a magnified view of rod-shaped bacteria linked to the device" width="1451" height="1084" loading="lazy">
+      <img src="assets/clinician.webp" alt="A doctor holding the Waicorder while talking with a patient in a consultation room" width="325" height="201" loading="lazy">
       <div class="copy">
         <h2 id="mission-title">Microbiological Pathogen Analysis Anywhere.</h2>
         <blockquote>&ldquo;Our vision is to make advanced pathogen identification accessible wherever quick decisions matter.&rdquo;<cite>RisosEnterprises Ltd</cite></blockquote>
@@ -545,25 +558,12 @@ textarea{min-height:130px;resize:vertical}
         Data details
       </button>
     </div>
-    </div>
   </div>
 </section>
 
 </main>
 
 <!-- DIALOGS -->
-<dialog id="dlgResults" aria-labelledby="dlgResultsTitle">
-  <div class="dlg-head"><h3 id="dlgResultsTitle">Key trial results</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
-  <div class="dlg-body">
-    <table class="kv">
-      <tr><th>Precision</th><td>Standard deviation <b>σ 0.06</b> for the Waicorder vs σ 1.1 for the gold standard. Lower is better.</td></tr>
-      <tr><th>Speed</th><td>About <b>1000×</b> faster than the gold standard.</td></tr>
-      <tr><th>Precision gain</th><td>More than <b>20×</b> more precise than the gold standard.</td></tr>
-      <tr><th>Method</th><td>200 independent liquid samples (water, urine and blood) containing E. coli, each analysed in parallel with the Waicorder and a gold-standard laboratory method. Measurements were repeated 5–10 times per sample, about 1,500 in total.</td></tr>
-    </table>
-  </div>
-</dialog>
-
 <dialog id="dlgData" class="dlg-wide" aria-labelledby="dlgDataTitle">
   <div class="dlg-head"><h3 id="dlgDataTitle">Accuracy: data details</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
   <div class="dlg-body">
@@ -584,7 +584,10 @@ textarea{min-height:130px;resize:vertical}
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-about">
-        <img src="assets/logo.webp" alt="RisosEnterprises Ltd logo: Challenge the status quo" width="88" height="88" loading="lazy">
+        <picture>
+          <source srcset="assets/logo.webp" media="(prefers-reduced-motion: reduce)">
+          <img src="assets/logo.gif" alt="RisosEnterprises Ltd logo: Challenge the status quo" width="88" height="88" loading="lazy">
+        </picture>
         <p>RisosEnterprises Ltd is a university spinout and deep-tech hardware start-up pioneering a high-speed single-pathogen imaging and identification technology. Located in the heart of Auckland CBD, New Zealand.</p>
         <address>Auckland CBD, New Zealand</address>
         <ul class="footer-links">
@@ -621,7 +624,8 @@ textarea{min-height:130px;resize:vertical}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 // real values come from config.js on your server; without it the form just runs in preview mode
-const SITE_CONFIG = Object.assign({ RECAPTCHA_SITE_KEY: "", FORM_ENDPOINT: "", HERO_VIDEO: "assets/waicorder-hero.mp4" }, window.SITE_CONFIG || {});
+const SITE_CONFIG = Object.assign({ RECAPTCHA_SITE_KEY: "", CONTACT_ENABLED: false, HERO_VIDEO: "assets/waicorder-hero.mp4" }, window.SITE_CONFIG || {});
+const CONTACT_ENDPOINT = '/api/send-contact'; // nginx proxies this to the local Node process
 
 // mobile menu
 const toggle = document.getElementById('menu-toggle');
@@ -911,7 +915,7 @@ if (window.Chart) {
 
 // contact form + recaptcha
 const forms = document.querySelectorAll('form[data-form]');
-const live = !!SITE_CONFIG.FORM_ENDPOINT;
+const live = !!SITE_CONFIG.CONTACT_ENABLED;
 const useCaptcha = live && !!SITE_CONFIG.RECAPTCHA_SITE_KEY;
 const widgetIds = new Map();
 
@@ -940,27 +944,32 @@ forms.forEach(form => form.addEventListener('submit', async e => {
   const data = {};
   new FormData(form).forEach((v, k) => { data[k] = data[k] ? [].concat(data[k], v) : v; });
   data.form = form.dataset.form;
-  data._subject = 'New enquiry from the Waicorder site';
-  data._captcha = 'false'; // we handle our own captcha when RECAPTCHA_SITE_KEY is set
 
   if (!live) {
     showStatus(form, 'info', 'Preview only: this copy of the site is not connected to the mail server, so nothing was sent.');
     return;
   }
   if (useCaptcha) {
+    if (typeof grecaptcha === 'undefined' || !widgetIds.has(form)) {
+      showStatus(form, 'err', 'The reCAPTCHA box could not load, so the form cannot be sent. Please reload the page or email us directly.');
+      return;
+    }
     const token = grecaptcha.getResponse(widgetIds.get(form));
     if (!token) { showStatus(form, 'err', 'Tick "I\'m not a robot" before sending.'); return; }
     data['g-recaptcha-response'] = token;
   }
   const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
   try {
-    const res = await fetch(SITE_CONFIG.FORM_ENDPOINT, {
+    const res = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     });
     const out = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(out.error || out.message || 'Your message could not be sent. Please check your connection and try again.');
+    // Belt-and-suspenders: our send-contact function sets a non-2xx status on
+    // failure, but also check success explicitly in case that ever drifts.
+    const refused = String(out.success) === 'false';
+    if (!res.ok || refused) throw new Error(out.error || out.message || 'Your message could not be sent. Please check your connection and try again.');
     form.reset(); if (useCaptcha) grecaptcha.reset(widgetIds.get(form));
     showStatus(form, 'ok', 'Thanks, your message has been sent. We\'ll reply soon.');
   } catch (err) {
