@@ -6,12 +6,13 @@
 //
 // Reads secrets from environment variables (see server/.env.example):
 //   GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, CONTACT_TO_EMAIL
-//   RECAPTCHA_SECRET_KEY (optional)
+//   RECAPTCHA_SECRET_KEY (optional; reCAPTCHA v3 secret key)
+//   RECAPTCHA_MIN_SCORE (optional, defaults to 0.5)
 //   PORT (optional, defaults to 4000)
 //
-// Run with: node server/send-contact.js
-// (loads server/.env automatically if present, via --env-file at the
-// systemd/launchd/pm2 level — see the setup guide.)
+// This file does NOT read .env itself. systemd loads it with
+// EnvironmentFile=/opt/waicorder/server/.env (see the command sheet), or
+// run it by hand with: node --env-file=.env send-contact.js
 
 const http = require('http');
 
@@ -19,6 +20,8 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SEND_URL = 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send';
 const RECAPTCHA_VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
 const PORT = process.env.PORT || 4000;
+const CAPTCHA_ACTION = 'contact'; // must match CAPTCHA_ACTION in index.html
+const MIN_SCORE = Number(process.env.RECAPTCHA_MIN_SCORE || 0.5);
 
 function escapeHeader(v) {
   return String(v).replace(/[\r\n]/g, ' ').trim();
@@ -40,6 +43,9 @@ async function getAccessToken() {
   return data.access_token;
 }
 
+// reCAPTCHA v3: Google returns a score from 0.0 (likely a bot) to 1.0
+// (likely a human). We accept the message only if the token is real, was
+// made for our "contact" action, and scores at least MIN_SCORE.
 async function verifyCaptcha(token, remoteIp) {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
   if (!secret) return true; // not configured — skip
@@ -50,7 +56,10 @@ async function verifyCaptcha(token, remoteIp) {
     body: new URLSearchParams({ secret, response: token, ...(remoteIp ? { remoteip: remoteIp } : {}) })
   });
   const data = await res.json().catch(() => ({}));
-  return !!data.success;
+  // Logged so you can see real scores in journalctl and tune MIN_SCORE.
+  console.log(`[recaptcha] success=${data.success} score=${data.score} action=${data.action} host=${data.hostname}` +
+    (data['error-codes'] ? ` errors=${data['error-codes'].join(',')}` : ''));
+  return data.success === true && data.action === CAPTCHA_ACTION && Number(data.score) >= MIN_SCORE;
 }
 
 function buildRawMessage({ to, from, replyTo, subject, text }) {
@@ -89,7 +98,10 @@ function readBody(req) {
 }
 
 const server = http.createServer(async (req, res) => {
-  if (req.method !== 'POST' || req.url !== '/send-contact') {
+  // nginx passes the browser's path through unchanged (/api/send-contact),
+  // so accept that as well as the short form.
+  const path = (req.url || '').split('?')[0];
+  if (req.method !== 'POST' || (path !== '/api/send-contact' && path !== '/send-contact')) {
     return sendJson(res, 404, { success: false, message: 'Not found.' });
   }
 
@@ -113,7 +125,7 @@ const server = http.createServer(async (req, res) => {
 
   const captchaOk = await verifyCaptcha(
     data['g-recaptcha-response'],
-    req.headers['x-forwarded-for'] || req.socket.remoteAddress
+    String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim()
   ).catch(() => false);
   if (!captchaOk) {
     return sendJson(res, 400, { success: false, message: 'Captcha verification failed. Please try again.' });
