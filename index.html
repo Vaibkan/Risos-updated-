@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Waicorder by RisosEnterprises Ltd</title>
+<meta name="color-scheme" content="light">
+<title>Waicorder by RisosEnterprises Ltd (Medical)</title>
 <meta name="description" content="The Waicorder identifies individual pathogens in a sample by morphological and chemical identification in one single step. By RisosEnterprises Ltd, Auckland, New Zealand.">
 <link rel="icon" href="assets/logo.png">
 <script>document.documentElement.classList.add("js")</script>
@@ -14,23 +14,23 @@
 <style>
 /* dark theme, gold = actions, teal = data, coral = problem */
 :root{
-  --bg:#0B0D0F;
-  --bg-2:#121518;
-  --surface:#181C20;
-  --line:#2C333A;
-  --ink:#F5F7F8;
-  --text:#DDE2E5;
-  --muted:#B4BDC4;
-  --gold:#F2C230;
-  --teal:#2BC0A4;
-  --coral:#FF7452;
+  --bg:#FFFFFF;
+  --bg-2:#EEF0EF;
+  --surface:#FFFFFF;
+  --line:#D3D7D6;
+  --ink:#1F2426;
+  --text:#2F383B;
+  --muted:#5C6264;
+  --gold:#0A9B72;
+  --teal:#0A9B72;
+  --coral:#4A5356;
   --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --font-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --wrap:1200px;
   --gutter:clamp(16px,4vw,40px);
   --radius:14px;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -54,16 +54,16 @@ section{padding:clamp(72px,9vw,120px) 0}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-body);font-weight:600;font-size:1.05rem;padding:.85em 1.55em;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;background:none}
 .btn:hover{transform:translateY(-1px)}
-.btn-gold{background:var(--gold);color:#0B0D0F}
-.btn-gold:hover{background:#FFD447}
+.btn-gold{background:var(--gold);color:#FFFFFF}
+.btn-gold:hover{background:#087E5D}
 .btn-ghost{border-color:var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-ghost:hover{background:rgba(31,36,38,.05)}
 .btn-line{border-color:var(--teal);color:var(--ink);padding:.6em 1.2em;font-size:1rem}
-.btn-line:hover{background:rgba(43,192,164,.12)}
+.btn-line:hover{background:rgba(10,155,114,.12)}
 .btn-line svg{width:22px;height:22px;color:var(--teal)}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(11,13,15,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand picture,.footer-about picture{display:block;line-height:0}
@@ -73,7 +73,7 @@ section{padding:clamp(72px,9vw,120px) 0}
 .nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
 .nav-links a{text-decoration:none;font-size:1rem;color:var(--text);transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
-.nav-links .btn{color:#0B0D0F;padding:.6em 1.25em;font-size:1rem}
+.nav-links .btn{color:#FFFFFF;padding:.6em 1.25em;font-size:1rem}
 .menu-toggle{display:none;background:none;border:0;color:var(--ink);padding:8px;cursor:pointer}
 @media (max-width:980px){
   .menu-toggle{display:block}
@@ -85,7 +85,7 @@ section{padding:clamp(72px,9vw,120px) 0}
 
 /* Hero */
 .hero{padding:clamp(56px,7vw,88px) 0 clamp(64px,8vw,104px);overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 78% 45%,rgba(43,192,164,.20),transparent 70%),radial-gradient(40% 50% at 15% 0%,rgba(242,194,48,.08),transparent 70%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 78% 45%,rgba(10,155,114,.20),transparent 70%),radial-gradient(40% 50% at 15% 0%,rgba(10,155,114,.08),transparent 70%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,4vw,56px);align-items:center}
 .hero h1 .accent{color:var(--gold)}
 .hero .lede{margin-top:26px}
@@ -103,8 +103,8 @@ section{padding:clamp(72px,9vw,120px) 0}
 @keyframes sheen{0%{background-position:160% 0}38%,100%{background-position:-60% 0}}
 @keyframes floor{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.82);opacity:.5}}
 /* glow follows the device outline since the png bg is transparent */
-.hero-media .device img{width:100%;filter:drop-shadow(0 0 1.5px rgba(127,245,221,.95)) drop-shadow(0 0 14px rgba(43,192,164,.55)) drop-shadow(0 34px 44px rgba(0,0,0,.55));animation:glow 4s ease-in-out 1.3s infinite}
-@keyframes glow{50%{filter:drop-shadow(0 0 2.5px rgba(127,245,221,1)) drop-shadow(0 0 26px rgba(43,192,164,.8)) drop-shadow(0 34px 44px rgba(0,0,0,.55))}}
+.hero-media .device img{width:100%;filter:drop-shadow(0 0 1.5px rgba(10,155,114,.95)) drop-shadow(0 0 14px rgba(10,155,114,.55)) drop-shadow(0 34px 44px rgba(0,0,0,.55));animation:glow 4s ease-in-out 1.3s infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 2.5px rgba(10,155,114,1)) drop-shadow(0 0 26px rgba(10,155,114,.8)) drop-shadow(0 34px 44px rgba(0,0,0,.55))}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(0deg)}}
 /* caption fades in a few secs after the device image loads */
 .callout{display:block;margin:clamp(22px,3vw,34px) 0 0 4%;font-family:var(--font-display);font-weight:700;font-size:clamp(1.2rem,1.9vw,1.5rem);color:var(--ink);line-height:1.25}
@@ -289,15 +289,46 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 textarea{min-height:130px;resize:vertical}
 .form-status{font-size:1rem;border-radius:10px;padding:12px 14px;display:none}
 .form-status.show{display:block}
-.form-status.ok{background:rgba(43,192,164,.15);color:#B8F0E4}
-.form-status.err{background:rgba(255,116,82,.15);color:#FFC9BA}
-.form-status.info{background:rgba(242,194,48,.14);color:#FBE6A6}
+.form-status.ok{background:rgba(10,155,114,.15);color:#0B5E47}
+.form-status.err{background:rgba(74,83,86,.15);color:#8E3424}
+.form-status.info{background:rgba(10,155,114,.14);color:#0B5E47}
 .legal{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;margin-top:clamp(48px,6vw,72px);padding-top:24px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
 .legal a{color:var(--muted)}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
 /* reCAPTCHA v3 badge hidden: allowed because the footer shows Google's required notice */
 .grecaptcha-badge{visibility:hidden}
+/* Medical theme: white, medical green, silver */
+body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
+.site-header{background:#FFFFFF;border-bottom:0}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#0A9B72 0 6px,#B9BEBD 6px 9px)}
+.btn-gold,.nav-links .btn{color:#FFFFFF}
+.btn-gold:hover,.nav-links .btn:hover{color:#FFFFFF}
+.btn-ghost{border-color:#9EA4A5;color:#2F383B}
+.btn-ghost:hover{background:#EEF0EF}
+.hero{background:linear-gradient(180deg,#F4F6F5 0%,#E7EAE9 100%)}
+.hero-media .device img{filter:drop-shadow(0 30px 40px rgba(31,36,38,.28));animation:none}
+.impact-stats,.figure-box,.sci-box,.results-box,.mission,.how-stage,.app,.acc-card{box-shadow:0 1px 2px rgba(31,36,38,.06),0 10px 26px -14px rgba(31,36,38,.22)}
+.fec-grid,.kpis{border-top:3px solid transparent;border-image:repeating-linear-gradient(90deg,#0A9B72 0 6px,#B9BEBD 6px 9px) 1}
+.eyebrow{color:#0A9B72}
+.impact-stats>div:first-child b{color:#4A5356}
+/* hero: new headline, caption over the image, pulsing glow, video pop-up */
+.hero h1{font-size:clamp(2.6rem,4.9vw,4.5rem)}
+.hero-media .callout{position:absolute;top:1%;right:0;left:auto;margin:0;z-index:3;pointer-events:none;text-align:right;text-shadow:0 0 18px rgba(255,255,255,.9);
+  font-size:clamp(2.1rem,3.33vw,2.625rem);color:#0B5E47;letter-spacing:-.02em;opacity:.8}
+.js .hero-media .callout{opacity:0;transition:opacity .25s ease,transform .25s ease}
+.js .hero-media .callout.show{opacity:.8}
+.hero-media .device{cursor:pointer;outline:none}
+.hero-media .device img{animation:pulseglow 2.2s ease-in-out infinite;transition:filter .25s ease;
+  filter:drop-shadow(0 0 1.5px rgba(10,155,114,.9)) drop-shadow(0 0 10px rgba(10,155,114,.35)) drop-shadow(0 30px 40px rgba(31,36,38,.28))}
+@keyframes pulseglow{50%{filter:drop-shadow(0 0 3px rgba(10,155,114,1)) drop-shadow(0 0 26px rgba(10,155,114,.7)) drop-shadow(0 30px 40px rgba(31,36,38,.28))}}
+.hero-media .device:hover img,.hero-media .device:focus-visible img{animation:none;
+  filter:drop-shadow(0 0 3px rgba(10,155,114,1)) drop-shadow(0 0 34px rgba(10,155,114,.95)) drop-shadow(0 0 64px rgba(111,217,181,.65)) drop-shadow(0 30px 40px rgba(31,36,38,.28))}
+@media (max-width:980px){.hero-media .callout{top:-7%}}
+@media (prefers-reduced-motion:reduce){.hero-media .device img{animation:none}.js .hero-media .callout{transition:none}}
+.video-box{position:relative;aspect-ratio:16/9;background:#1F2426;border-radius:12px;overflow:hidden}
+.video-box video{width:100%;height:100%;object-fit:contain;background:#1F2426;display:block}
+.video-missing{position:absolute;left:0;right:0;top:0;margin:0;padding:12px 16px;background:rgba(31,36,38,.88);color:#FFFFFF;font-size:1rem;text-align:center}
 </style>
 </head>
 <body>
@@ -332,8 +363,8 @@ textarea{min-height:130px;resize:vertical}
   <div class="wrap hero-grid">
     <div>
       <h1 id="hero-title">
-        <span class="reveal-line" style="display:block">The</span>
-        <span class="reveal-line accent" style="display:block">Waicorder.</span>
+        <span class="reveal-line" style="display:block">Handheld Pathogen</span>
+        <span class="reveal-line accent" style="display:block">Diagnostics</span>
       </h1>
       <p class="lede">Waicorder technology identifies individual pathogens in a sample by morphological and chemical identification in one single step.</p>
       <div class="hero-ctas">
@@ -344,13 +375,13 @@ textarea{min-height:130px;resize:vertical}
     <div class="hero-media" id="heroMedia">
       <div class="frame">
         <!-- static image by default, video fades in on fast/wide connections -->
-        <div class="device">
+        <div class="device" role="button" tabindex="0" aria-haspopup="dialog" data-open="dlgVideo" aria-label="Watch the Waicorder animation" title="Watch the Waicorder animation">
           <img id="heroDevice" src="assets/device-hero.webp" alt="The Waicorder MK I opened, showing its bio-diagnostics screen" width="1002" height="720" fetchpriority="high">
           <span class="sheen" aria-hidden="true"></span>
         </div>
         <span class="floor-shadow" aria-hidden="true"></span>
       </div>
-      <p class="callout"><span>A breakthrough in pathogenic analysis.</span></p>
+      <p class="callout"><span>The Waicorder</span></p>
     </div>
   </div>
 </section>
@@ -438,7 +469,7 @@ textarea{min-height:130px;resize:vertical}
     <div class="how-head">
       <div>
         <p class="eyebrow">How it works</p>
-        <h2 id="how-title" style="margin-top:14px">One button. Under ten seconds.</h2>
+        <h2 id="how-title" style="margin-top:14px">One button diagnostics</h2>
       </div>
       <p class="lede">A raw fluid sample is placed in the Waicorder and analysed fully automatically. Every particle in the sample is identified and counted.</p>
     </div>
@@ -448,53 +479,53 @@ textarea{min-height:130px;resize:vertical}
         <title id="how-svg-title">A sample vial moves into the Waicorder; a scan identifies every particle at once, each boxed and labelled with a confidence score; a results table appears.</title>
         <defs>
           <linearGradient id="scanGrad" x1="0" x2="1">
-            <stop offset="0" stop-color="#2BC0A4" stop-opacity="0"/>
-            <stop offset=".85" stop-color="#2BC0A4" stop-opacity=".35"/>
-            <stop offset="1" stop-color="#7FF5DD" stop-opacity="1"/>
+            <stop offset="0" stop-color="#0A9B72" stop-opacity="0"/>
+            <stop offset=".85" stop-color="#0A9B72" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#6FD9B5" stop-opacity="1"/>
           </linearGradient>
           <clipPath id="imgClip"><rect x="236" y="30" width="420" height="266" rx="10"/></clipPath>
         </defs>
-        <g font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#B4BDC4" letter-spacing="1.5">
+        <g font-family="IBM Plex Mono, monospace" font-size="15" font-weight="500" fill="#5C6264" letter-spacing="1.5">
           <text x="58" y="326">01 · COLLECT</text>
           <text x="370" y="326">02 · IDENTIFY</text>
           <text x="780" y="326">03 · DIAGNOSE</text>
         </g>
         <!-- 1. vial (ghost at rest + moving copy) -->
-        <g opacity=".4"><rect x="78" y="80" width="44" height="150" rx="10" fill="none" stroke="#DDE2E5" stroke-width="3"/><rect x="72" y="68" width="56" height="16" rx="4" fill="#DDE2E5"/><rect x="81" y="140" width="38" height="87" rx="7" fill="#2BC0A4" opacity=".35"/></g>
+        <g opacity=".4"><rect x="78" y="80" width="44" height="150" rx="10" fill="none" stroke="#2F383B" stroke-width="3"/><rect x="72" y="68" width="56" height="16" rx="4" fill="#2F383B"/><rect x="81" y="140" width="38" height="87" rx="7" fill="#0A9B72" opacity=".35"/></g>
         <g class="anim-vial"><g class="anim-vial-fade">
-          <rect x="78" y="80" width="44" height="150" rx="10" fill="none" stroke="#DDE2E5" stroke-width="3"/>
-          <rect x="72" y="68" width="56" height="16" rx="4" fill="#DDE2E5"/>
-          <rect x="81" y="140" width="38" height="87" rx="7" fill="#2BC0A4" opacity=".4"/>
-          <circle cx="94" cy="170" r="4" fill="#2BC0A4"/><circle cx="108" cy="195" r="3" fill="#2BC0A4"/><circle cx="96" cy="210" r="2.5" fill="#2BC0A4"/>
+          <rect x="78" y="80" width="44" height="150" rx="10" fill="none" stroke="#2F383B" stroke-width="3"/>
+          <rect x="72" y="68" width="56" height="16" rx="4" fill="#2F383B"/>
+          <rect x="81" y="140" width="38" height="87" rx="7" fill="#0A9B72" opacity=".4"/>
+          <circle cx="94" cy="170" r="4" fill="#0A9B72"/><circle cx="108" cy="195" r="3" fill="#0A9B72"/><circle cx="96" cy="210" r="2.5" fill="#0A9B72"/>
         </g></g>
-        <path d="M160 160h60" stroke="#2C333A" stroke-width="2" stroke-dasharray="4 6"/>
+        <path d="M160 160h60" stroke="#D3D7D6" stroke-width="2" stroke-dasharray="4 6"/>
         <!-- 2. simultaneous spatial identification -->
-        <rect x="236" y="30" width="420" height="266" rx="10" fill="#0B0D0F" stroke="#2C333A" stroke-width="2"/>
+        <rect x="236" y="30" width="420" height="266" rx="10" fill="#FFFFFF" stroke="#D3D7D6" stroke-width="2"/>
         <g clip-path="url(#imgClip)">
-          <image href="assets/ai-detection-dark.webp" x="266" y="84" width="360" height="229" preserveAspectRatio="xMidYMid meet"/>
+          <image href="assets/ai-detection.webp" x="266" y="84" width="360" height="229" preserveAspectRatio="xMidYMid meet"/>
           <rect class="scan" x="196" y="30" width="44" height="266" fill="url(#scanGrad)"/>
         </g>
-        <g font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#2BC0A4" letter-spacing=".8" text-anchor="middle">
+        <g font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#0A9B72" letter-spacing=".8" text-anchor="middle">
           <text x="446" y="56">SIMULTANEOUS SPATIAL IDENTIFICATION</text>
           <text x="446" y="76">OF ALL INDIVIDUAL PARTICULATES</text>
         </g>
-        <path d="M672 160h44" stroke="#2C333A" stroke-width="2" stroke-dasharray="4 6"/>
+        <path d="M672 160h44" stroke="#D3D7D6" stroke-width="2" stroke-dasharray="4 6"/>
         <!-- 3. results table -->
         <g class="result-pop">
-          <rect x="730" y="30" width="250" height="266" rx="14" fill="#0B0D0F" stroke="#2BC0A4" stroke-width="2"/>
-          <text x="752" y="70" font-family="Archivo, sans-serif" font-weight="700" font-size="21" fill="#F5F7F8">RESULTS</text>
-          <text x="958" y="70" font-family="IBM Plex Mono, monospace" font-size="14" fill="#B4BDC4" text-anchor="end">8.4 s</text>
+          <rect x="730" y="30" width="250" height="266" rx="14" fill="#FFFFFF" stroke="#0A9B72" stroke-width="2"/>
+          <text x="752" y="70" font-family="Archivo, sans-serif" font-weight="700" font-size="21" fill="#1F2426">RESULTS</text>
+          <text x="958" y="70" font-family="IBM Plex Mono, monospace" font-size="14" fill="#5C6264" text-anchor="end">8.4 s</text>
           <g font-family="IBM Plex Mono, monospace" font-size="15">
-            <g fill="#B4BDC4" font-style="italic">
+            <g fill="#5C6264" font-style="italic">
               <text x="752" y="112">class</text><text x="880" y="112" text-anchor="end">N(class)</text><text x="958" y="112" text-anchor="end">P(class)</text>
             </g>
-            <path d="M752 124h206" stroke="#2C333A" stroke-width="1.5"/>
-            <g fill="#F5F7F8">
-              <text x="752" y="160">E. coli</text><text x="880" y="160" text-anchor="end">231</text><text x="958" y="160" text-anchor="end" fill="#2BC0A4">96%</text>
-              <path d="M752 176h206" stroke="#2C333A"/>
-              <text x="752" y="210">Camp.</text><text x="880" y="210" text-anchor="end">2</text><text x="958" y="210" text-anchor="end" fill="#2BC0A4">82%</text>
-              <path d="M752 226h206" stroke="#2C333A"/>
-              <text x="752" y="260">Strept.</text><text x="880" y="260" text-anchor="end">5</text><text x="958" y="260" text-anchor="end" fill="#2BC0A4">79%</text>
+            <path d="M752 124h206" stroke="#D3D7D6" stroke-width="1.5"/>
+            <g fill="#1F2426">
+              <text x="752" y="160">E. coli</text><text x="880" y="160" text-anchor="end">231</text><text x="958" y="160" text-anchor="end" fill="#0A9B72">96%</text>
+              <path d="M752 176h206" stroke="#D3D7D6"/>
+              <text x="752" y="210">Camp.</text><text x="880" y="210" text-anchor="end">2</text><text x="958" y="210" text-anchor="end" fill="#0A9B72">82%</text>
+              <path d="M752 226h206" stroke="#D3D7D6"/>
+              <text x="752" y="260">Strept.</text><text x="880" y="260" text-anchor="end">5</text><text x="958" y="260" text-anchor="end" fill="#0A9B72">79%</text>
             </g>
           </g>
         </g>
@@ -565,13 +596,22 @@ textarea{min-height:130px;resize:vertical}
 </main>
 
 <!-- DIALOGS -->
+<dialog id="dlgVideo" class="dlg-wide" aria-labelledby="dlgVideoTitle">
+  <div class="dlg-head"><h3 id="dlgVideoTitle">The Waicorder</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <div class="video-box">
+      <video id="deviceVideo" controls playsinline muted preload="none" poster="assets/device-hero.webp"></video>
+      <p class="video-missing" hidden>The animation is being re-rendered and will appear here soon.</p>
+    </div>
+  </div>
+</dialog>
 <dialog id="dlgData" class="dlg-wide" aria-labelledby="dlgDataTitle">
   <div class="dlg-head"><h3 id="dlgDataTitle">Accuracy: data details</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
   <div class="dlg-body">
     <div class="chart-legend" aria-hidden="true">
-      <span><i style="background:#2BC0A4"></i>Measurement</span>
-      <span><i style="background:#F2A23A"></i>Outlier (&gt;2σ from trend)</span>
-      <span><i class="ln" style="background:#DDE2E5"></i>Trend</span>
+      <span><i style="background:#0A9B72"></i>Measurement</span>
+      <span><i style="background:#7A8183"></i>Outlier (&gt;2σ from trend)</span>
+      <span><i class="ln" style="background:#2F383B"></i>Trend</span>
     </div>
     <div class="chart-box dlg-chart"><canvas id="accuracyChart" role="img" aria-label="Scatter chart of total particle count accuracy against particle count. Accuracy stays above 99 percent up to about 1,000 particles and falls at higher counts."></canvas></div>
     <p>Total particle-count accuracy as a function of the number of particulates in the sample, from trial prototype data.</p>
@@ -697,14 +737,14 @@ const PROBLEM = {
 
 // qualitative axis positions, 0 slow/expensive to 10 fast/cheap
 const METHODS = [
-  { name: "Waicorder",              fast: 8.8, cheap: 8.6, color: "#2BC0A4", highlight: true },
-  { name: "Flow cytometry",         fast: 4.6, cheap: 4.0, color: "#F2A23A" },
-  { name: "Microscopy",             fast: 3.6, cheap: 2.9, color: "#8C9BF2" },
-  { name: "Traditional laboratory", fast: 0.8, cheap: 0.8, color: "#B4BDC4" }
+  { name: "Waicorder",              fast: 8.8, cheap: 8.6, color: "#0A9B72", highlight: true },
+  { name: "Flow cytometry",         fast: 4.6, cheap: 4.0, color: "#7A8183" },
+  { name: "Microscopy",             fast: 3.6, cheap: 2.9, color: "#A7ADAE" },
+  { name: "Traditional laboratory", fast: 0.8, cheap: 0.8, color: "#5C6264" }
 ];
 
 if (window.Chart) {
-  const C = { text: '#DDE2E5', muted: '#B4BDC4', grid: 'rgba(255,255,255,.07)', frame: '#DDE2E5' };
+  const C = { text: '#2F383B', muted: '#5C6264', grid: 'rgba(31,36,38,.08)', frame: '#2F383B' };
   Chart.defaults.font.family = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif';
   Chart.defaults.font.size = 14;
   Chart.defaults.color = C.muted;
@@ -713,7 +753,7 @@ if (window.Chart) {
   const axisTitle = text => ({ display: true, text, color: C.text, font: { size: 15, weight: '600' } });
 
   // plain-word labels on the lines, gap shaded + named, "Today" splits real data from forecast
-  const COL_NEED = '#FF7452', COL_CAP = '#2BC0A4';
+  const COL_NEED = '#4A5356', COL_CAP = '#0A9B72';
   const lerpAt = (arr, yr) => {               // value of a series at any year (linear between points)
     const ys = PROBLEM.years;
     for (let k = 0; k < ys.length - 1; k++) if (yr >= ys[k] && yr <= ys[k + 1])
@@ -731,11 +771,11 @@ if (window.Chart) {
 
       // Today marker
       const tx = x.getPixelForValue(PROBLEM.today);
-      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = 'rgba(31,36,38,.45)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 5]);
       ctx.beginPath(); ctx.moveTo(tx, a.top); ctx.lineTo(tx, a.bottom); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#F5F7F8'; ctx.font = F(700, 16); ctx.textAlign = 'center';
+      ctx.fillStyle = '#1F2426'; ctx.font = F(700, 16); ctx.textAlign = 'center';
       ctx.fillText('Today', tx, a.top - 12);
-      ctx.fillStyle = '#B4BDC4'; ctx.font = F(600, 14); ctx.textAlign = 'left';
+      ctx.fillStyle = '#5C6264'; ctx.font = F(600, 14); ctx.textAlign = 'left';
       ctx.fillText('Forecast →', tx + 8, a.bottom - 10);
 
       // Line labels in plain words, at the left where the lines are calm and apart
@@ -751,7 +791,7 @@ if (window.Chart) {
       if (!narrow) {
         const gx = 2033;
         const gy = y.getPixelForValue((lerpAt(PROBLEM.need, gx) + lerpAt(PROBLEM.capacity, gx)) / 2);
-        ctx.fillStyle = '#FFC2B3'; ctx.font = F(600, 15); ctx.textAlign = 'center';
+        ctx.fillStyle = '#2F383B'; ctx.font = F(600, 15); ctx.textAlign = 'center';
         ctx.fillText('Longer waits', x.getPixelForValue(gx), gy - 2);
         ctx.fillText('for diagnosis', x.getPixelForValue(gx), gy + 17);
       }
@@ -760,7 +800,7 @@ if (window.Chart) {
       const ax = x.getPixelForValue(2040);
       const top = y.getPixelForValue(lerpAt(PROBLEM.need, 2040)) + 7;
       const bot = y.getPixelForValue(lerpAt(PROBLEM.capacity, 2040)) - 7;
-      ctx.strokeStyle = '#F2C230'; ctx.fillStyle = '#F2C230'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#0A9B72'; ctx.fillStyle = '#0A9B72'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(ax, bot); ctx.lineTo(ax, top + 12); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(ax, top); ctx.lineTo(ax - 8, top + 14); ctx.lineTo(ax + 8, top + 14); ctx.closePath(); ctx.fill();
       ctx.font = F(800, 30); ctx.textAlign = 'left';
@@ -773,7 +813,7 @@ if (window.Chart) {
     data: { datasets: [
       { label: 'Tests needed', data: PROBLEM.years.map((x, i) => ({ x, y: PROBLEM.need[i] })),
         borderColor: COL_NEED, borderWidth: 4, pointRadius: 0, cubicInterpolationMode: 'monotone',
-        fill: { target: 1, above: 'rgba(255,116,82,.16)' }, segment: { borderDash: forecastDash } },
+        fill: { target: 1, above: 'rgba(74,83,86,.16)' }, segment: { borderDash: forecastDash } },
       { label: 'What labs can handle', data: PROBLEM.years.map((x, i) => ({ x, y: PROBLEM.capacity[i] })),
         borderColor: COL_CAP, borderWidth: 4, pointRadius: 0, cubicInterpolationMode: 'monotone',
         fill: false, segment: { borderDash: forecastDash } }
@@ -787,7 +827,7 @@ if (window.Chart) {
       scales: {
         x: { type: 'linear', min: 1990, max: 2050,
              ticks: { stepSize: 20, color: C.text, font: { size: 16, weight: '600' }, callback: v => v },
-             grid: { display: false }, border: { color: 'rgba(255,255,255,.25)' } },
+             grid: { display: false }, border: { color: 'rgba(31,36,38,.3)' } },
         y: { display: false, min: -40, max: 222 }
       }
     },
@@ -809,9 +849,9 @@ if (window.Chart) {
     accuracyChart = new Chart(document.getElementById('accuracyChart'), {
     type: 'scatter',
     data: { datasets: [
-      { label: 'Trend', data: trendPts, showLine: true, borderColor: '#DDE2E5', borderWidth: 2, pointRadius: 0, tension: .3, order: 3 },
-      { label: 'Measurement', data: normal, backgroundColor: '#2BC0A4', borderColor: '#0B0D0F', borderWidth: 1, pointRadius: 5.5, pointHoverRadius: 8, order: 1 },
-      { label: 'Outlier', data: outliers, backgroundColor: '#F2A23A', borderColor: '#0B0D0F', borderWidth: 1, pointRadius: 6.5, pointHoverRadius: 9, order: 2 }
+      { label: 'Trend', data: trendPts, showLine: true, borderColor: '#2F383B', borderWidth: 2, pointRadius: 0, tension: .3, order: 3 },
+      { label: 'Measurement', data: normal, backgroundColor: '#0A9B72', borderColor: '#FFFFFF', borderWidth: 1, pointRadius: 5.5, pointHoverRadius: 8, order: 1 },
+      { label: 'Outlier', data: outliers, backgroundColor: '#7A8183', borderColor: '#FFFFFF', borderWidth: 1, pointRadius: 6.5, pointHoverRadius: 9, order: 2 }
     ]},
     options: {
       maintainAspectRatio: false,
@@ -833,15 +873,15 @@ if (window.Chart) {
       const { ctx, chartArea: a } = chart;
       const mx = (a.left + a.right) / 2, my = (a.top + a.bottom) / 2;
       ctx.save();
-      ctx.fillStyle = 'rgba(43,192,164,.09)';
+      ctx.fillStyle = 'rgba(10,155,114,.09)';
       ctx.fillRect(mx, a.top, a.right - mx, my - a.top);
-      ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(31,36,38,.22)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(mx, a.top); ctx.lineTo(mx, a.bottom); ctx.moveTo(a.left, my); ctx.lineTo(a.right, my); ctx.stroke();
       ctx.setLineDash([]);
       ctx.strokeStyle = C.frame; ctx.lineWidth = 2;
       ctx.strokeRect(a.left, a.top, a.right - a.left, a.bottom - a.top);
       const narrow = chart.width < 420;
-      ctx.font = `600 ${narrow ? 11 : 15}px "IBM Plex Mono", monospace`; ctx.fillStyle = '#2BC0A4'; ctx.textAlign = 'right';
+      ctx.font = `600 ${narrow ? 11 : 15}px "IBM Plex Mono", monospace`; ctx.fillStyle = '#0A9B72'; ctx.textAlign = 'right';
       ctx.fillText('FASTER & CHEAPER', a.right - 10, a.top + (narrow ? 16 : 28));
       ctx.restore();
     },
@@ -856,7 +896,7 @@ if (window.Chart) {
         const size = m.highlight ? (narrow ? 20 : 26) : (narrow ? 15 : 20);
         const gap = m.highlight ? 26 : 15;
         ctx.font = `${m.highlight ? 800 : 600} ${size}px "Archivo", sans-serif`;
-        ctx.fillStyle = m.highlight ? '#F5F7F8' : '#DDE2E5';
+        ctx.fillStyle = m.highlight ? '#1F2426' : '#2F383B';
         const w = ctx.measureText(m.name).width;
         // Prefer right of the dot, then left, then centred above it, always inside the box.
         if (pt.x + gap + w <= a.right - pad) {
@@ -877,7 +917,7 @@ if (window.Chart) {
     type: 'scatter',
     data: { datasets: METHODS.map(m => ({
       label: m.name, data: [{ x: m.fast, y: m.cheap }], backgroundColor: m.color,
-      borderColor: m.highlight ? 'rgba(43,192,164,.3)' : '#181C20', borderWidth: m.highlight ? 12 : 2,
+      borderColor: m.highlight ? 'rgba(10,155,114,.3)' : '#FFFFFF', borderWidth: m.highlight ? 12 : 2,
       pointRadius: m.highlight ? 15 : 11, pointHoverRadius: m.highlight ? 15 : 11
     })) },
     options: {
@@ -887,9 +927,9 @@ if (window.Chart) {
       plugins: { legend: { display: false }, tooltip: { enabled: false } },
       scales: {
         x: { min: 0, max: 10, grid: { display: false, drawTicks: false }, border: { display: false }, ticks: { display: false, padding: 0 },
-             title: { ...axisTitle('Faster  →'), font: { size: cmpSmall ? 18 : 22, weight: '700' }, color: '#F5F7F8', padding: { top: cmpSmall ? 6 : 12 } } },
+             title: { ...axisTitle('Faster  →'), font: { size: cmpSmall ? 18 : 22, weight: '700' }, color: '#1F2426', padding: { top: cmpSmall ? 6 : 12 } } },
         y: { min: 0, max: 10, grid: { display: false, drawTicks: false }, border: { display: false }, ticks: { display: false, padding: 0 },
-             title: { ...axisTitle('Cheaper  →'), font: { size: cmpSmall ? 18 : 22, weight: '700' }, color: '#F5F7F8', padding: { bottom: cmpSmall ? 4 : 12 } } }
+             title: { ...axisTitle('Cheaper  →'), font: { size: cmpSmall ? 18 : 22, weight: '700' }, color: '#1F2426', padding: { bottom: cmpSmall ? 4 : 12 } } }
       }
     },
     plugins: [sciBox]
@@ -960,6 +1000,23 @@ forms.forEach(form => form.addEventListener('submit', async e => {
     showStatus(form, 'err', err.message && !/fetch|network/i.test(err.message) ? err.message : 'Your message could not be sent. Please check your connection and try again.');
   } finally { btn.disabled = false; }
 }));
+
+// device pop-up video: loads only when opened, pauses when closed
+const DEVICE_VIDEO = SITE_CONFIG.DEVICE_VIDEO || 'assets/waicorder-animation.mp4';
+(function deviceVideo() {
+  const dlg = document.getElementById('dlgVideo');
+  const v = document.getElementById('deviceVideo');
+  if (!dlg || !v) return;
+  const missing = dlg.querySelector('.video-missing');
+  v.addEventListener('error', () => { missing.hidden = false; });
+  document.querySelectorAll('[role=button][data-open]').forEach(el => el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  }));
+  new MutationObserver(() => {
+    if (dlg.open) { if (!v.getAttribute('src')) v.src = DEVICE_VIDEO; v.play().catch(() => {}); }
+    else v.pause();
+  }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+})();
 </script>
 </body>
 </html>
