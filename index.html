@@ -417,8 +417,8 @@ body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
       <p class="lede">The need for diagnostics is growing far faster than centralised laboratory capacity.</p>
     </div>
     <figure class="figure-box" style="margin:0">
-      <p class="fig-title">We will need far more tests than labs can handle.</p>
-      <div class="chart-box problem-box"><canvas id="problemChart" role="img" aria-label="Line chart from 1990 to 2050. The number of tests needed rises steeply after 2010, while what labs can handle grows only slowly. The widening gap between them means longer waits for diagnosis, reaching plus 40 percent by 2040. Lines after today are forecasts."></canvas></div>
+      <p class="fig-title">Demand vs. Supply</p>
+      <div class="chart-box problem-box"><canvas id="problemChart" role="img" aria-label="Line chart from 1990 to 2050. Diagnostics demand rises steeply after 2010, while supply grows only slowly. The widening gap between them means longer waits for diagnosis. Lines after today are forecasts."></canvas></div>
       <figcaption class="figcap">Dashed lines are forecasts. Source: US statistics forecast data. By 2030, the US population over 65 is expected to exceed 70 million.</figcaption>
     </figure>
   </div>
@@ -781,11 +781,10 @@ if (window.Chart) {
       // Line labels in plain words, at the left where the lines are calm and apart
       const lx = x.getPixelForValue(1991);
       ctx.font = F(700, 17); ctx.textAlign = 'left';
-      ctx.fillStyle = COL_NEED; ctx.fillText('Tests needed', lx, y.getPixelForValue(PROBLEM.need[0]) - 14);
+      ctx.fillStyle = COL_NEED; ctx.fillText('Diagnostics Demand', lx, y.getPixelForValue(PROBLEM.need[0]) - 26);
       ctx.fillStyle = COL_CAP;
       const capY = y.getPixelForValue(PROBLEM.capacity[0]) + 28;
-      if (narrow) { ctx.fillText('What labs', lx, capY); ctx.fillText('can handle', lx, capY + 17); }
-      else ctx.fillText('What labs can handle', lx, capY);
+      ctx.fillText('Supply', lx, capY);
 
       // Name the gap (on small screens the headline above the chart carries this message instead)
       if (!narrow) {
@@ -796,31 +795,21 @@ if (window.Chart) {
         ctx.fillText('for diagnosis', x.getPixelForValue(gx), gy + 17);
       }
 
-      // +40% arrow at 2040
-      const ax = x.getPixelForValue(2040);
-      const top = y.getPixelForValue(lerpAt(PROBLEM.need, 2040)) + 7;
-      const bot = y.getPixelForValue(lerpAt(PROBLEM.capacity, 2040)) - 7;
-      ctx.strokeStyle = '#0A9B72'; ctx.fillStyle = '#0A9B72'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(ax, bot); ctx.lineTo(ax, top + 12); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(ax, top); ctx.lineTo(ax - 8, top + 14); ctx.lineTo(ax + 8, top + 14); ctx.closePath(); ctx.fill();
-      ctx.font = F(800, 30); ctx.textAlign = 'left';
-      ctx.fillText('+40%', ax + 10, (top + bot) / 2 + 10);
       ctx.restore();
     }
   };
   new Chart(document.getElementById('problemChart'), {
     type: 'line',
     data: { datasets: [
-      { label: 'Tests needed', data: PROBLEM.years.map((x, i) => ({ x, y: PROBLEM.need[i] })),
+      { label: 'Diagnostics Demand', data: PROBLEM.years.map((x, i) => ({ x, y: PROBLEM.need[i] })),
         borderColor: COL_NEED, borderWidth: 4, pointRadius: 0, cubicInterpolationMode: 'monotone',
         fill: { target: 1, above: 'rgba(74,83,86,.16)' }, segment: { borderDash: forecastDash } },
-      { label: 'What labs can handle', data: PROBLEM.years.map((x, i) => ({ x, y: PROBLEM.capacity[i] })),
+      { label: 'Supply', data: PROBLEM.years.map((x, i) => ({ x, y: PROBLEM.capacity[i] })),
         borderColor: COL_CAP, borderWidth: 4, pointRadius: 0, cubicInterpolationMode: 'monotone',
         fill: false, segment: { borderDash: forecastDash } }
     ]},
     options: {
       maintainAspectRatio: false,
-      // extra right margin on small screens so the +40% label never runs off the edge
       layout: { padding: c => ({ top: 34, left: 4, right: c.chart.width < 480 ? 58 : 8 }) },
       events: [],
       plugins: { legend: { display: false }, tooltip: { enabled: false } },
