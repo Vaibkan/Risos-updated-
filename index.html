@@ -266,6 +266,8 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .kv th{color:var(--ink);font-weight:600;padding-right:16px;white-space:nowrap}
 .kv td b{color:var(--teal)}
 .kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+.dlg-video .dlg-body{padding:0}
+.dlg-video video{display:block;width:100%;max-height:70vh;background:#000}
 
 /* Forms + footer */
 .site-footer{background:var(--bg-2);border-top:1px solid var(--line);padding:clamp(64px,8vw,96px) 0 32px}
@@ -318,7 +320,8 @@ body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
   font-size:clamp(2.1rem,3.33vw,2.625rem);color:#0B5E47;letter-spacing:-.02em;opacity:.8}
 .js .hero-media .callout{opacity:0;transition:opacity .25s ease,transform .25s ease}
 .js .hero-media .callout.show{opacity:.8}
-.hero-media .device{cursor:pointer;outline:none}
+.hero-media .device{cursor:pointer}
+.hero-media .device:not(:focus-visible){outline:none}
 .hero-media .device img{animation:pulseglow 2.2s ease-in-out infinite;transition:filter .25s ease;
   filter:drop-shadow(0 0 1.5px rgba(10,155,114,.9)) drop-shadow(0 0 10px rgba(10,155,114,.35)) drop-shadow(0 30px 40px rgba(31,36,38,.28))}
 @keyframes pulseglow{50%{filter:drop-shadow(0 0 3px rgba(10,155,114,1)) drop-shadow(0 0 26px rgba(10,155,114,.7)) drop-shadow(0 30px 40px rgba(31,36,38,.28))}}
@@ -326,9 +329,6 @@ body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
   filter:drop-shadow(0 0 3px rgba(10,155,114,1)) drop-shadow(0 0 34px rgba(10,155,114,.95)) drop-shadow(0 0 64px rgba(111,217,181,.65)) drop-shadow(0 30px 40px rgba(31,36,38,.28))}
 @media (max-width:980px){.hero-media .callout{top:-7%}}
 @media (prefers-reduced-motion:reduce){.hero-media .device img{animation:none}.js .hero-media .callout{transition:none}}
-.video-box{position:relative;aspect-ratio:16/9;background:#1F2426;border-radius:12px;overflow:hidden}
-.video-box video{width:100%;height:100%;object-fit:contain;background:#1F2426;display:block}
-.video-missing{position:absolute;left:0;right:0;top:0;margin:0;padding:12px 16px;background:rgba(31,36,38,.88);color:#FFFFFF;font-size:1rem;text-align:center}
 </style>
 </head>
 <body>
@@ -374,8 +374,7 @@ body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
     </div>
     <div class="hero-media" id="heroMedia">
       <div class="frame">
-        <!-- static image by default, video fades in on fast/wide connections -->
-        <div class="device" role="button" tabindex="0" aria-haspopup="dialog" data-open="dlgVideo" aria-label="Watch the Waicorder animation" title="Watch the Waicorder animation">
+        <div class="device" role="button" tabindex="0" data-open="dlgVideo" aria-label="Play a 360° render of the Waicorder MK I">
           <img id="heroDevice" src="assets/device-hero.webp" alt="The Waicorder MK I opened, showing its bio-diagnostics screen" width="1002" height="720" fetchpriority="high">
           <span class="sheen" aria-hidden="true"></span>
         </div>
@@ -596,15 +595,6 @@ body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
 </main>
 
 <!-- DIALOGS -->
-<dialog id="dlgVideo" class="dlg-wide" aria-labelledby="dlgVideoTitle">
-  <div class="dlg-head"><h3 id="dlgVideoTitle">The Waicorder</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
-  <div class="dlg-body">
-    <div class="video-box">
-      <video id="deviceVideo" controls playsinline muted preload="none" poster="assets/device-hero.webp"></video>
-      <p class="video-missing" hidden>The animation is being re-rendered and will appear here soon.</p>
-    </div>
-  </div>
-</dialog>
 <dialog id="dlgData" class="dlg-wide" aria-labelledby="dlgDataTitle">
   <div class="dlg-head"><h3 id="dlgDataTitle">Accuracy: data details</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
   <div class="dlg-body">
@@ -617,6 +607,13 @@ body{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F5 100%)}
     <p>Total particle-count accuracy as a function of the number of particulates in the sample, from trial prototype data.</p>
     <p>Results from the prototype across more than 200 liquid samples, compared with laboratory ISO-certified reference measurements, 10 tests per sample.</p>
     <p>Accuracy for samples above 10 million particulates is set to improve 5× to more than 96% in the MVP.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgVideo" class="dlg-wide dlg-video" aria-labelledby="dlgVideoTitle">
+  <div class="dlg-head"><h3 id="dlgVideoTitle">The Waicorder MK I</h3><button class="dlg-close" type="button" data-close aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <video id="deviceVideo" src="assets/device-turntable.mp4" controls playsinline></video>
   </div>
 </dialog>
 
@@ -679,13 +676,30 @@ links.addEventListener('click', e => { if (e.target.closest('a')) { links.classL
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // dialogs
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
-  const d = document.getElementById(b.dataset.open);
-  if (d && d.showModal) d.showModal();
-  if (b.dataset.open === 'dlgData' && window.makeAccuracyChart) window.makeAccuracyChart();
-}));
+document.querySelectorAll('[data-open]').forEach(b => {
+  const open = () => {
+    const d = document.getElementById(b.dataset.open);
+    if (d && d.showModal) d.showModal();
+    if (b.dataset.open === 'dlgData' && window.makeAccuracyChart) window.makeAccuracyChart();
+    if (b.dataset.open === 'dlgVideo') {
+      const v = document.getElementById('deviceVideo');
+      if (v) v.play().catch(() => {});
+    }
+  };
+  b.addEventListener('click', open);
+  // divs with role="button" (e.g. the hero device) need manual keyboard activation
+  if (b.getAttribute('role') === 'button') {
+    b.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  }
+});
 document.querySelectorAll('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('close', () => {
+    const v = d.querySelector('video');
+    if (v) { v.pause(); v.currentTime = 0; }
+  });
 });
 
 // fade the hero caption in a bit after the device image is actually ready to paint
@@ -990,22 +1004,6 @@ forms.forEach(form => form.addEventListener('submit', async e => {
   } finally { btn.disabled = false; }
 }));
 
-// device pop-up video: loads only when opened, pauses when closed
-const DEVICE_VIDEO = SITE_CONFIG.DEVICE_VIDEO || 'assets/waicorder-animation.mp4';
-(function deviceVideo() {
-  const dlg = document.getElementById('dlgVideo');
-  const v = document.getElementById('deviceVideo');
-  if (!dlg || !v) return;
-  const missing = dlg.querySelector('.video-missing');
-  v.addEventListener('error', () => { missing.hidden = false; });
-  document.querySelectorAll('[role=button][data-open]').forEach(el => el.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
-  }));
-  new MutationObserver(() => {
-    if (dlg.open) { if (!v.getAttribute('src')) v.src = DEVICE_VIDEO; v.play().catch(() => {}); }
-    else v.pause();
-  }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
-})();
 </script>
 </body>
 </html>
